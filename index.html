@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stewart and the Dream That Grew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --sky:      #c8eaff;
+      --sky-mid:  #8dcff5;
+      --sun:      #ffd84d;
+      --grass:    #6dcc8a;
+      --peach:    #ffb347;
+      --pink:     #ffb3c6;
+      --lavender: #c5b3ff;
+      --mint:     #b3f0dc;
+      --ink:      #2d2d2d;
+      --white:    #ffffff;
+      --page:     #fffbf2;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--page);
+      color: var(--ink);
+      font-family: 'Nunito', sans-serif;
+      font-size: 19px;
+      line-height: 1.9;
+    }
+
+    /* ── STARS scattered in background ── */
+    body::before {
+      content: '⭐ 🌟 ✨ 💫 ⭐ 🌟 ✨';
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      font-size: 1.5rem;
+      letter-spacing: 4rem;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+      padding: 1rem;
+      word-break: break-all;
+      line-height: 6rem;
+    }
+
+    /* ── SKY HEADER ── */
+    header {
+      background: linear-gradient(180deg, #a8d8f0 0%, #c8eaff 50%, #e8f6d8 100%);
+      text-align: center;
+      padding: 2.5rem 1.5rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* sun */
+    header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, #ffe066 40%, #ffd84d 60%, transparent 80%);
+      border-radius: 50%;
+      opacity: 0.9;
+    }
+
+    /* clouds */
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50px;
+      opacity: 0.85;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+    }
+    .cloud-1 { width: 100px; height: 35px; top: 30px; left: 5%; }
+    .cloud-1::before { width: 50px; height: 50px; top: -25px; left: 15px; }
+    .cloud-1::after  { width: 35px; height: 35px; top: -15px; left: 45px; }
+
+    .cloud-2 { width: 80px; height: 28px; top: 20px; left: 55%; }
+    .cloud-2::before { width: 40px; height: 40px; top: -20px; left: 10px; }
+    .cloud-2::after  { width: 28px; height: 28px; top: -10px; left: 38px; }
+
+    .age-badge {
+      display: inline-block;
+      background: var(--sun);
+      color: #5a3e00;
+      font-family: 'Fredoka One', cursive;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      padding: 0.35em 1.2em;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+      box-shadow: 0 3px 0 #e6aa00;
+    }
+
+    header h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.4rem, 7vw, 4.2rem);
+      color: #1a4a7a;
+      line-height: 1.15;
+      max-width: 680px;
+      margin: 0 auto 0.5rem;
+      text-shadow: 3px 3px 0 rgba(255,255,255,0.6);
+      position: relative;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2a7a4a;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    /* ── ILLUSTRATION ── */
+    .illustration-wrap {
+      position: relative;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .illustration-wrap img {
+      width: 100%;
+      border-radius: 28px 28px 0 0;
+      display: block;
+      border: 6px solid white;
+      border-bottom: none;
+      box-shadow: 0 -6px 30px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    /* ── WAVY DIVIDER after header ── */
+    .wave-divider {
+      display: block;
+      width: 100%;
+      line-height: 0;
+      background: #e8f6d8;
+    }
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ── LESSON BANNER ── */
+    .lesson-banner {
+      background: var(--sun);
+      text-align: center;
+      padding: 1.1rem 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #4a3000;
+      line-height: 1.55;
+      border-bottom: 4px solid #e6aa00;
+    }
+
+    .lesson-banner .star { font-size: 1.1rem; }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── FOUNDER TAG ── */
+    .founder-tag {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 2.5rem 0 2rem;
+      padding: 0.85rem 1.25rem;
+      background: var(--lavender);
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #3a2a7a;
+      box-shadow: 0 4px 0 #a090e0;
+    }
+
+    .founder-tag .emoji { font-size: 1.4rem; }
+
+    /* ── STORY ── */
+    .story p {
+      margin-bottom: 1.4rem;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .story em {
+      font-style: italic;
+      color: #1a4a7a;
+      font-weight: 600;
+    }
+
+    /* scene break */
+    .story .scene-break {
+      text-align: center;
+      font-size: 1.6rem;
+      letter-spacing: 0.5rem;
+      margin: 2rem 0;
+      color: var(--grass);
+    }
+
+    /* drop cap */
+    .story p:first-child::first-letter {
+      float: left;
+      font-family: 'Fredoka One', cursive;
+      font-size: 5rem;
+      line-height: 0.78;
+      padding-right: 0.1em;
+      padding-top: 0.1em;
+      color: #1a7acc;
+    }
+
+    /* ── ACTIVITIES SECTION ── */
+    .activities-header {
+      text-align: center;
+      margin: 3rem 0 0.25rem;
+      padding: 2rem 1.5rem 1.5rem;
+      background: var(--grass);
+      border-radius: 28px 28px 0 0;
+      position: relative;
+    }
+
+    .activities-header::before {
+      content: '🎨 🌟 🎈';
+      font-size: 1.6rem;
+      letter-spacing: 0.5rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .activities-header h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.2rem;
+      color: white;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+      margin-bottom: 0.25rem;
+    }
+
+    .activities-header p {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .activities-body {
+      background: #f0faf3;
+      border: 4px solid var(--grass);
+      border-top: none;
+      border-radius: 0 0 28px 28px;
+      padding: 2rem 1.5rem 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    /* activity card colors */
+    .activity-card { border-radius: 20px; margin-bottom: 1.75rem; overflow: hidden; box-shadow: 0 5px 0 rgba(0,0,0,0.1); }
+    .activity-card:nth-child(1) { border: 3px solid var(--peach); }
+    .activity-card:nth-child(2) { border: 3px solid var(--pink); }
+    .activity-card:nth-child(3) { border: 3px solid var(--lavender); }
+    .activity-card:last-child   { margin-bottom: 0; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.25rem;
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.15rem;
+      color: white;
+    }
+    .activity-card:nth-child(1) .card-header { background: var(--peach); }
+    .activity-card:nth-child(2) .card-header { background: var(--pink); color: #5a1a2a; }
+    .activity-card:nth-child(3) .card-header { background: var(--lavender); color: #3a2a7a; }
+
+    .card-header .num {
+      background: rgba(255,255,255,0.4);
+      width: 2rem; height: 2rem;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .card-body { padding: 1.25rem 1.25rem 1.5rem; background: white; }
+
+    .materials {
+      border-radius: 12px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .activity-card:nth-child(1) .materials { background: #fff3e0; color: #7a4000; }
+    .activity-card:nth-child(2) .materials { background: #fff0f3; color: #7a1a2a; }
+    .activity-card:nth-child(3) .materials { background: #f3f0ff; color: #3a2a7a; }
+
+    .materials strong {
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .activity-steps { list-style: none; padding: 0; }
+
+    .activity-steps li {
+      display: flex;
+      gap: 0.85rem;
+      padding: 0.5rem 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      border-bottom: 1px dashed #ececec;
+      font-weight: 600;
+    }
+    .activity-steps li:last-child { border-bottom: none; }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 1.7rem; height: 1.7rem;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-top: 0.1rem;
+      color: white;
+    }
+    .activity-card:nth-child(1) .step-num { background: var(--peach); }
+    .activity-card:nth-child(2) .step-num { background: var(--pink); color: #5a1a2a; }
+    .activity-card:nth-child(3) .step-num { background: var(--lavender); color: #3a2a7a; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #5a5a7a;
+    }
+
+    footer .series {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.4rem;
+      color: #1a4a7a;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    footer .tagline { color: #7a7a9a; }
+
+    footer .emojis {
+      font-size: 1.5rem;
+      letter-spacing: 0.4rem;
+      display: block;
+      margin: 0.75rem 0;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      body { font-size: 17px; }
+      header h1 { font-size: 2.2rem; }
+      .card-header { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="age-badge">⭐ A Bedtime Story · Ages 5–10 ⭐</div>
+    <h1>Stewart and the Dream That Grew</h1>
+    <p class="subtitle">A Founder Bedtime Story</p>
+    <div class="illustration-wrap">
+      <img src="Stewart_butterfield.jpg" alt="Illustration of Stewart Butterfield as a curious boy on the misty shores of Newfoundland" />
+    </div>
+  </header>
+
+  <!-- LESSON BANNER -->
+  <div class="lesson-banner">
+    <span class="star">💛</span>
+    &ldquo;When one dream doesn't work out, look around — you might have already been building something wonderful without even knowing it.&rdquo;
+    <span class="star">💛</span>
+  </div>
+
+  <main>
+
+    <!-- FOUNDER TAG -->
+    <div class="founder-tag">
+      <span class="emoji">🚀</span>
+      <span>Inspired by <strong>Stewart Butterfield</strong> — Co-founder of Flickr &amp; Slack</span>
+    </div>
+
+    <!-- STORY -->
+    <article class="story">
+
+      <p>On a quiet little island called Newfoundland, where the sea fog rolled in like a soft grey blanket every morning, there lived a boy with a very unusual name.</p>
+
+      <p>His parents had called him Dharma.</p>
+
+      <p>Dharma had wild, curious eyes and a head full of wondering. He wondered about tide pools and thunderclouds and why some people shared their lunch while others kept it all to themselves. His parents were kind, gentle people who taught him something he never forgot: "The best thing you can be," his mother would say, "is someone others are glad to know."</p>
+
+      <p>But at school, nobody could say his name right. They stumbled over it. They giggled. And so, on his twelfth birthday, the boy did something bold — he chose a brand-new name for himself.</p>
+
+      <p>"I'd like to be called Stewart," he said, plain as that.</p>
+
+      <p>And Stewart he became.</p>
+
+      <div class="scene-break">🌊 🌊 🌊</div>
+
+      <p>When Stewart grew up, he still had that same wild curiosity, only now it was aimed at something enormous. He wanted to build a world — a magical, impossible video game where people could explore together, plant gardens in the sky, and talk to butterflies.</p>
+
+      <p>He called it <em>Glitch</em>.</p>
+
+      <p>Stewart gathered a small team of builders — about eight people who loved making things just as much as he did. They worked in a cosy room with mugs of tea and whiteboards covered in drawings. And because they needed to talk to each other while they worked, they built themselves a little tool — like a clubhouse walkie-talkie — where they could send messages back and forth.</p>
+
+      <p>"We need a way to share pictures," someone said one day. So they added that.</p>
+
+      <p>"What about a way to search for old messages?" said another. So they added that too.</p>
+
+      <p>They only added things they truly, absolutely needed — like putting new shelves in your kitchen only when the jars start falling off.</p>
+
+      <p>Meanwhile, Glitch grew and grew. It was beautiful. Players loved it. They built tiny pixel houses and threw dance parties in imaginary forests. But here was the hard part, the part that made Stewart's chest feel heavy:</p>
+
+      <p>Not enough people came to play.</p>
+
+      <p>Stewart tried everything. He and his team dreamed up new ideas, tested them, and tried again. But one evening, sitting very still at his desk, Stewart made himself do something difficult. He set aside how much he <em>loved</em> Glitch. He set aside how much his team loved it. He asked himself, very quietly and very honestly: <em>Have we tried every idea that could really work?</em></p>
+
+      <p>The answer was yes.</p>
+
+      <p>And so, with tears he didn't try to hide, Stewart told his team that Glitch would have to close. Some of those people had moved their whole families to come work on this dream. Some players wrote long, sad letters. It was one of the hardest things Stewart ever did.</p>
+
+      <p>But he remembered what his parents taught him. He was honest. He was kind. And he didn't look away from the hard thing.</p>
+
+      <div class="scene-break">🌟 🌟 🌟</div>
+
+      <p>Now here's where the story takes a turn — like finding a door in a wall you've walked past a hundred times.</p>
+
+      <p>That little walkie-talkie tool? The one they'd been building, shelf by shelf, for years? Stewart looked at it with fresh eyes and thought: <em>What if this is the real treasure?</em></p>
+
+      <p>He and his tiny team polished it up. They gave it a friendly name — <em>Slack</em> — and they worried about every little detail. They made it so the very first time you opened it, you'd know exactly what to do, like walking into a warm room where someone had already pulled out a chair for you. They added a playful little rooster that would pop up if you were about to send a message to <em>everyone</em> at once — hundreds of people! — just to say, "Are you sure? That's a LOT of people." The rooster made people laugh, and it made people think.</p>
+
+      <p>Stewart believed something simple: <em>Don't make people feel confused. Don't make people feel bothered. Make them feel delighted.</em></p>
+
+      <p>When someone's internet went down and Slack stopped working, Stewart didn't hide. He gave every single customer extra time for free — so much that it cost millions — because he believed that being generous was always, always worth it.</p>
+
+      <p>And you know what happened? People loved Slack so much that when they changed jobs and went to new places, they'd say, "You <em>have</em> to try this." Not because anyone paid them to. Because it made their days better.</p>
+
+      <p>The little walkie-talkie tool, born inside a video game that never quite found its crowd, became something used by millions of people all around the world.</p>
+
+      <div class="scene-break">💫 💫 💫</div>
+
+      <p>Sometimes, late at night, people would ask Stewart, "Isn't Slack good enough now?"</p>
+
+      <p>And Stewart would smile and shake his head. "I can see a thousand ways to make it better," he'd say. Not because he was unhappy — but because he was still that same curious boy from Newfoundland, always wondering, always looking at things and thinking, <em>What if it could be kinder? What if it could be simpler? What if it could make someone smile?</em></p>
+
+      <p>And if you ever build something of your own someday — a treehouse, a story, a club, an invention — remember what Stewart learned:</p>
+
+      <p>Sometimes the thing you're looking for is already in your hands. You just have to be brave enough to see it. 🌈</p>
+
+    </article>
+
+    <!-- ACTIVITIES -->
+    <section>
+      <div class="activities-header">
+        <h2>Let's Play &amp; Create!</h2>
+        <p>Three fun things to try at home</p>
+      </div>
+
+      <div class="activities-body">
+
+        <div class="activity-card">
+          <div class="card-header">
+            <span class="num">1</span>
+            📸 Build Your Own &ldquo;Flickr&rdquo; Photo Wall
+          </div>
+          <div class="card-body">
+            <div class="materials">
+              <strong>🎒 What you need</strong>
+              Old magazines, scissors, glue stick, large sheet of cardboard or paper, markers
+            </div>
+            <ol class="activity-steps">
+              <li><span class="step-num">1</span> Think of one thing you love or wonder about — animals, weather, food, funny faces.</li>
+              <li><span class="step-num">2</span> Flip through old magazines and cut out every picture that connects to your topic.</li>
+              <li><span class="step-num">3</span> Arrange all the pictures on your cardboard without gluing yet — try different layouts.</li>
+              <li><span class="step-num">4</span> When you like how it looks, glue everything down.</li>
+              <li><span class="step-num">5</span> Write a title at the top, like "Things That Make Me Curious."</li>
+              <li><span class="step-num">6</span> Show your photo wall to someone and tell them why you picked each picture!</li>
+              <li><span class="step-num">7</span> Ask them: "What does this make YOU think of?" — just like Flickr let people share together.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="activity-card">
+          <div class="card-header">
+            <span class="num">2</span>
+            🏷️ The Name Game — Design Your Secret Name Badge
+          </div>
+          <div class="card-body">
+            <div class="materials">
+              <strong>🎒 What you need</strong>
+              Index card or paper, crayons or markers, tape or string, scissors
+            </div>
+            <ol class="activity-steps">
+              <li><span class="step-num">1</span> Think about what YOUR name means to you, or make up a totally new name — something that describes who you are.</li>
+              <li><span class="step-num">2</span> Draw a big badge shape on your paper and cut it out.</li>
+              <li><span class="step-num">3</span> Write your chosen name in the center in big, bold letters.</li>
+              <li><span class="step-num">4</span> Around the name, draw 3–5 small pictures that show things you love or are good at.</li>
+              <li><span class="step-num">5</span> Decorate the edges with patterns or colors that feel like YOU.</li>
+              <li><span class="step-num">6</span> Punch a hole at the top and thread string through, or stick it on with tape.</li>
+              <li><span class="step-num">7</span> Wear your badge and introduce yourself using your badge name — explain what each picture means!</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="activity-card">
+          <div class="card-header">
+            <span class="num">3</span>
+            📋 Build a &ldquo;Slack&rdquo; Message Board for Your Home
+          </div>
+          <div class="card-body">
+            <div class="materials">
+              <strong>🎒 What you need</strong>
+              Large sheet of paper or cardboard, sticky notes, pens or markers, tape
+            </div>
+            <ol class="activity-steps">
+              <li><span class="step-num">1</span> Tape your large sheet of paper to a wall or door in a common area of your home.</li>
+              <li><span class="step-num">2</span> Write the title "Family HQ" at the top — this is your shared message board, just like Slack!</li>
+              <li><span class="step-num">3</span> Draw 3 columns and label them: <strong>Ideas</strong>, <strong>Needs Help</strong>, and <strong>Done!</strong></li>
+              <li><span class="step-num">4</span> Write one fun family idea on a sticky note and put it in Ideas.</li>
+              <li><span class="step-num">5</span> Write one thing you need help with today — stick it in Needs Help.</li>
+              <li><span class="step-num">6</span> Ask every family member to add at least one sticky note to any column.</li>
+              <li><span class="step-num">7</span> At dinner, read the board together and pick one idea to actually do!</li>
+              <li><span class="step-num">8</span> Move completed sticky notes to Done! and celebrate — that's how a team builds things together. 🎉</li>
+            </ol>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="emojis">📚 🌙 ⭐</span>
+    <span class="series">Founder Bedtime Stories</span>
+    <span class="tagline">Real journeys. Reimagined for dreamers aged 5–10.</span>
+  </footer>
+
+</body>
+</html>
